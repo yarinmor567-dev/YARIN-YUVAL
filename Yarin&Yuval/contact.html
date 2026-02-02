@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- מגדיר שמדובר במסמך HTML5 תקני -->
+<html lang="he" dir="rtl">
+<!-- הגדרת שפת האתר לעברית (lang="he") וכיוון כתיבה מימין לשמאל (dir="rtl") -->
+
+  <head>
+    <!-- אזור הראש – כולל מידע כללי על הדף שאינו מוצג למשתמש -->
+
+    <meta charset="utf-8">
+    <!-- מאפשר שימוש בעברית ותווים מיוחדים -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- הופך את העמוד לרספונסיבי ומותאם לכל סוגי המסכים -->
+
+    <title>צור קשר – פרויקט גמר</title>
+    <!-- כותרת הלשונית בדפדפן -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <!-- טעינת ספריית Bootstrap RTL (עם תמיכה בכיוון ימין לשמאל) -->
+
+    <link href="styles.css" rel="stylesheet">
+    <!-- קובץ CSS חיצוני שלך לעיצוב נוסף -->
+  </head>
+
+  <body>
+    <!-- גוף הדף – כל מה שנראה למשתמש -->
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+      <!-- כותרת עליונה עם תפריט הניווט -->
+
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <!-- navbar-expand-lg = תפריט נפתח במובייל.
+             navbar-dark = מיועד לטקסט בהיר על רקע כהה. -->
+        
+        <div class="container">
+          <!-- מרכז את התפריט ברוחב מסך קבוע -->
+
+          <a class="navbar-brand" href="index.html">
+            <!-- שם האתר + לוגו, קישור לדף הבית -->
+            <img src="/img/logom.png" alt="לוגו פרויקט">
+            פרויקט גמר
+          </a>
+
+          <!-- כפתור “המבורגר” לפתיחת התפריט במובייל -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#mainNav" aria-controls="mainNav"
+                  aria-expanded="false" aria-label="תפריט">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- פריטי התפריט -->
+          <div class="collapse navbar-collapse" id="mainNav">
+            <!-- collapse = מאפשר לתפריט להיסגר/להיפתח -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <!-- רשימת הקישורים שבתפריט -->
+              <li class="nav-item"><a class="nav-link" href="index.html">בית</a></li>
+              <!-- קישור לדף הבית -->
+              <li class="nav-item"><a class="nav-link" href="imgs.html">תמונות</a></li>
+              <!-- קישור לעמוד הגלריה -->
+              <li class="nav-item"><a class="nav-link" href="data.html">נתונים</a></li>
+              <!-- קישור לעמוד הנתונים -->
+              <li class="nav-item"><a class="nav-link active" href="contact.html">צור קשר</a></li>
+              <!-- קישור לעמוד צור קשר (active = העמוד הנוכחי) -->
+            </ul>
+          </div>
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a class="btn btn-outline-light btn-sm dropdown-toggle"
+                 id="accountBtn"
+                 role="button"
+                 data-bs-toggle="dropdown"
+                 aria-expanded="false">
+                חשבון
+              </a>
+  
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <span class="dropdown-item-text" id="userEmailDisplay">אורח</span>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <a class="dropdown-item"
+                     href="login.html"
+                     id="authAction">
+                    התחבר
+                  </a>
+                </li>
+              </ul>
+  
+            </li>
+          </ul>
+  
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <main class="flex-grow-1 section-pad py-5">
+      <!-- אזור התוכן הראשי של הדף.
+           flex-grow-1 = תופס את רוב הגובה.
+           py-5 = ריווח אנכי מעל ומתחת. -->
+
+      <div class="container" style="max-width: 700px;">
+        <!-- container = מרכז את התוכן.
+             max-width = מגביל את רוחב הטופס כדי שלא יתפרש על כל המסך. -->
+
+        <h1 class="fw-bold mb-4 text-center">צור קשר</h1>
+        <!-- כותרת ראשית של העמוד.
+             fw-bold = כתב מודגש, mb-4 = ריווח תחתון, text-center = ממורכז. -->
+
+        <p class="text-center text-secondary mb-5">
+          <!-- תיאור קצר שמסביר למשתמש מה למלא. -->
+          נשמח לשמוע ממך! מלא את הפרטים ונחזור אליך בהקדם.
+        </p>
+
+        <!-- כרטיס המכיל את טופס יצירת הקשר -->
+        <div class="card shadow-sm border-0">
+          <!-- card = תיבת Bootstrap עם רקע לבן וצל קל -->
+          <div class="card-body p-4">
+            <!-- אזור תוכן הכרטיס עם ריווח פנימי -->
+
+            <form id="contactForm">
+              <!-- טופס שליחת הודעה (כרגע ללא פעולה אמיתית) -->
+
+              <!-- שדה: שם מלא -->
+              <div class="mb-3">
+                <!-- mb-3 = רווח תחתון בין השדות -->
+                <label for="name" class="form-label">שם מלא</label>
+                <!-- תווית לשדה -->
+                <input type="text" class="form-control" id="name" placeholder="הכנס את שמך המלא">
+                <!-- שדה טקסט להזנת שם -->
+              </div>
+
+              <!-- שדה: אימייל -->
+              <div class="mb-3">
+                <label for="email" class="form-label">אימייל</label>
+                <input type="email" class="form-control" id="email" placeholder="example@mail.com">
+                <!-- שדה אימייל עם אימות בסיסי של כתובת תקינה -->
+              </div>
+
+              <!-- שדה: הודעה -->
+              <div class="mb-3">
+                <label for="message" class="form-label">הודעה</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="כתוב כאן את הודעתך"></textarea>
+                <!-- שדה טקסט ארוך להודעה -->
+              </div>
+
+              <!-- כפתור שליחה -->
+              <div class="text-center">
+                <!-- ממקם את הכפתור באמצע -->
+                <button type="submit" class="btn btn-primary px-4">
+                  שלח הודעה
+                </button>
+                                <!-- כפתור Bootstrap בצבע כחול (primary) -->
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer py-4 mt-5">
+      <!-- אזור תחתון של הדף.
+           py-4 = ריווח אנכי, mt-5 = ריווח עליון מהתוכן שמעל. -->
+
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <!-- container = מרכז את התוכן.
+             d-flex = פריסת Flexbox.
+             flex-column = סידור אנכי במסכים קטנים.
+             flex-md-row = עובר לסידור אופקי במסכים גדולים.
+             justify-content-between = רווח שווה בין האלמנטים.
+             align-items-center = ממרכז אנכית את האלמנטים.
+             gap-2 = רווח ביניהם. -->
+
+        <small>© <span id="year"></span> פרויקט גמר – כל הזכויות שמורות</small>
+        <!-- טקסט זכויות יוצרים – השנה תתעדכן אוטומטית ב-JavaScript -->
+
+        <div class="d-flex gap-3 small">
+          <!-- קישורי ניווט חוזרים בפוטר -->
+          <a class="link-light text-decoration-none" href="imgs.html">תמונות</a>
+          <a class="link-light text-decoration-none" href="data.html">נתונים</a>
+          <a class="link-light text-decoration-none" href="contact.html">צור קשר</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- קובץ ה-JavaScript של Bootstrap (כולל Popper) כדי שהתפריט יעבוד -->
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      // שורת JavaScript שמכניסה את השנה הנוכחית לתוך תגית <span id="year">
+    </script>
+
+    <!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-database-compat.js"></script>
+
+<!-- Main JS -->
+<script src="js/main.js"></script>
+
+
+  </body>
+</html>

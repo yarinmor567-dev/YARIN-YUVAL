@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>שלט סירה</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap RTL -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/servo.css">
+</head>
+
+<body class="bg-dark text-light">
+  <div id="rotateWarning" class="rotate-warning">
+    <div class="rotate-box">
+      יש לסובב את הטלפון<br>
+      למצב אופקי
+    </div>
+  </div>
+  
+
+  <!-- חזרה -->
+  <a href="data.html" class="back-btn">
+    ← חזרה
+  </a>
+
+  <div class="container py-5">
+    <div class="control-card mx-auto">
+
+      <h3 class="mb-1 text-center">🚤 שלט סירה</h3>
+      <p class="text-center opacity-75 mb-4">שליטה בתנועה והיגוי</p>
+
+      <div class="row g-3">
+        <!-- תנועה -->
+        <div class="col-6">
+          <div class="section">
+            <h6 class="section-title">תנועה</h6>
+            <div class="d-grid gap-2">
+              <button id="btnForward" class="btn btn-success">קדימה</button>
+              <button id="btnStop" class="btn btn-warning">עצור</button>
+              <button id="btnReverse" class="btn btn-danger">אחורה</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- היגוי -->
+        <div class="col-6">
+          <div class="section">
+            <h6 class="section-title">היגוי</h6>
+            <div class="d-grid gap-2">
+              <button id="btnRight" class="btn btn-primary">ימינה</button>
+              <button id="btnStraight" class="btn btn-secondary">ישר</button>
+              <button id="btnLeft" class="btn btn-primary">שמאלה</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="status mt-4">
+        מצב נוכחי:
+        <strong><span id="stateText">לא נשלח</span></strong>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-database-compat.js"></script>
+
+  <script src="js/main.js"></script>
+  <script src="js/servo-boat.js"></script>
+</body>
+</html>

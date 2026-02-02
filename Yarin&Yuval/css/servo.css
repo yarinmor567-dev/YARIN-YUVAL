@@ -1,0 +1,181 @@
+/* =========================
+   גוף הדף – שליטה מלאה
+========================= */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden; /* ⛔ אין גלילה כברירת מחדל */
+}
+
+/* =========================
+   כרטיס ראשי – גובה מחושב
+========================= */
+.control-card {
+  width: 100%;
+  max-width: 420px;
+
+  /* 🔑 זה הקסם */
+  height: calc(100svh - 72px); /* svh פותר בעיות toolbar */
+
+  background: linear-gradient(180deg, #343a40, #212529);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* =========================
+   אזורים
+========================= */
+.section {
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+/* =========================
+   סטטוס
+========================= */
+.status {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* =========================
+   כפתור חזרה
+========================= */
+.back-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+
+  text-decoration: none;
+  color: #fff;
+  background: rgba(13,110,253,0.9);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* =========================
+   כפתורים
+========================= */
+.btn {
+  padding: 8px;
+  font-size: 0.95rem;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+  box-shadow: inset 0 4px 8px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   לפטופ / דסקטופ
+========================= */
+@media (min-width: 768px) {
+  body {
+    overflow: hidden; /* ⛔ גם בלפטופ */
+  }
+
+  .control-card {
+    max-width: 700px;
+    height: calc(100vh - 80px);
+    padding: 16px;
+  }
+
+  .btn {
+    padding: 7px;
+    font-size: 1.05rem;
+  }
+
+  .section {
+    padding: 14px;
+  }
+}
+
+/* =========================
+   מסך גדול מאוד
+========================= */
+@media (min-width: 1200px) {
+  .control-card {
+    max-width: 900px;
+  }
+}
+
+/* =========================
+   אזהרת סיבוב מסך
+========================= */
+.rotate-warning {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 2000;
+
+  display: none; /* ברירת מחדל */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.rotate-box {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 24px 28px;
+  border-radius: 18px;
+
+  background: linear-gradient(180deg, #0d6efd, #084298);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* אייקון גדול */
+.rotate-box::before {
+  content: "📱";
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+
+/* =========================
+   אזהרת סיבוב מסך – אנימציה
+========================= */
+.rotate-box {
+  animation: boxPulse 1.8s ease-in-out infinite;
+}
+
+.rotate-box::before {
+  animation: phoneRotate 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes phoneRotate {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-25deg); }
+  50%  { transform: rotate(90deg); }
+  75%  { transform: rotate(115deg); }
+  100% { transform: rotate(90deg); }
+}
+
+@keyframes boxPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}

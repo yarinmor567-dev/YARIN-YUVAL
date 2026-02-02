@@ -1,0 +1,370 @@
+/* ====================== משתני צבעים כלליים ====================== */
+:root {
+  --brand: #0d6efd;          /* צבע כחול ראשי של המותג (Bootstrap Primary) */
+  --brand-2: #198754;        /* צבע ירוק משלים (Bootstrap Success) */
+  --text: #0b1320;           /* צבע טקסט כהה לכל האתר */
+  --muted: #6c757d;          /* צבע טקסט משני (אפור בהיר) */
+  --bg: #f8fafc;             /* צבע רקע כללי של הדפים */
+  --surface: #ffffff;        /* צבע פני שטח (קלפים, תיבות, רקעים לבנים) */
+  --header-grad-from: var(--brand);   /* צבע התחלתי של גרדיינט בהדר */
+  --header-grad-to: var(--brand-2);   /* צבע סופי של גרדיינט בהדר */
+}
+
+/* ====================== מבנה בסיסי ====================== */
+html, body { height: 100%; }  /* מבטיח שהעמוד תופס את כל גובה החלון */
+body {
+background-color: var(--bg); /* רקע כללי של העמוד */
+color: var(--text);          /* צבע טקסט כללי */
+}
+.section-pad { padding: 4rem 0 } /* ריווח אנכי אחיד למקטעים */
+
+/* ====================== כותרת עליונה (Header) ====================== */
+header.site-header {
+background: linear-gradient(90deg, var(--header-grad-from), var(--header-grad-to));
+/* גרדיינט צבע אופקי בין שני צבעי המותג */
+color: #fff;                               /* טקסט לבן */
+padding: 1rem 0;                           /* ריווח פנימי אנכי */
+box-shadow: 0 2px 6px rgba(0,0,0,0.15);    /* צל מתחת להדר */
+}
+
+header .navbar-brand {
+font-weight: 700;       /* טקסט מודגש ללוגו */
+font-size: 1.5rem;      /* גודל גופן גדול יותר */
+color: #fff;            /* צבע לבן */
+display: flex;          /* סידור גמיש בין התמונה לטקסט */
+align-items: center;    /* יישור אנכי במרכז */
+gap: .5rem;             /* רווח קטן בין התמונה לטקסט */
+text-decoration: none;  /* הסרת קו תחתי מקישור */
+}
+
+header .navbar-brand img {
+height: 40px;           /* גובה קבוע של לוגו */
+width: 40px;            /* רוחב קבוע של לוגו */
+object-fit: cover;      /* התמונה נחתכת יפה במסגרת */
+border-radius: 8px;     /* פינות מעוגלות */
+}
+
+header .nav-link {
+color: #f8f9fa;         /* צבע בהיר לקישורים */
+transition: .2s;        /* מעבר חלק בצבע בעת ריחוף */
+}
+
+header .nav-link:hover {
+color: #ffe082;         /* צבע צהוב בהיר כאשר מעבירים עכבר */
+}
+
+header .btn-login {
+background: #fff;           /* רקע לבן לכפתור כניסה */
+color: var(--brand);        /* טקסט בצבע המותג הראשי */
+font-weight: 600;           /* טקסט מודגש בינוני */
+border: none;               /* ללא מסגרת */
+}
+header .btn-login:hover {
+filter: brightness(0.95);   /* האפלה קלה בזמן ריחוף */
+}
+
+/* ====================== אזור פתיחה (Hero Section) ====================== */
+.hero {
+background: linear-gradient(180deg, #e7f1ff 0%, var(--bg) 100%);
+/* מעבר צבע עדין מלמעלה למטה */
+}
+.hero .lead {
+color: var(--muted); /* טקסט פתיח בצבע משני */
+}
+
+/* ====================== כרטיסים (Cards) ====================== */
+.card {
+background: var(--surface); /* צבע רקע של הכרטיסים (לבן נקי) */
+}
+.card .card-text {
+color: var(--muted); /* טקסט משני בכרטיס */
+}
+
+/* ====================== פוטר ====================== */
+footer.site-footer {
+background: #0b1320; /* רקע כהה מאוד לפוטר */
+color: #cbd5e1;      /* טקסט אפור בהיר */
+}
+footer .link-light {
+opacity: .9; /* הופך את הקישורים למעט שקופים */
+}
+footer .link-light:hover {
+opacity: 1;  /* הופך לקישור בולט יותר במעבר עכבר */
+}
+
+/* ====================== אייקונים ====================== */
+.feature-icon {
+width: 3rem;  /* רוחב קבוע של האייקון */
+height: 3rem; /* גובה קבוע של האייקון */
+}
+
+/* ====================== ערכות צבע (Themes) ====================== */
+/* ערכה ירוקה */
+.theme-green {
+--brand: #16a34a;           /* ירוק כהה */
+--brand-2: #0ea5e9;         /* תכלת בהיר */
+--header-grad-from: #16a34a; /* הגדרות גרדיינט */
+--header-grad-to: #0ea5e9;
+}
+
+/* ערכה סגולה */
+.theme-purple {
+--brand: #6d28d9;            /* סגול כהה */
+--brand-2: #22d3ee;          /* תכלת זוהר */
+--header-grad-from: #6d28d9;
+--header-grad-to: #22d3ee;
+}
+
+/* ====================== פריסת עמוד מלאה ====================== */
+html, body {
+height: 100%;          /* גובה מלא לעמוד */
+margin: 0;             /* הסרת שוליים ברירת מחדל */
+display: flex;         /* מאפשר סידור גמיש אנכי */
+flex-direction: column;/* מגדיר שהעמוד יהיה מהכותרת עד הפוטר בצורה אנכית */
+}
+
+main {
+flex: 1; /* גורם לתוכן הראשי לתפוס את השטח שבין ההדר לפוטר */
+}
+
+/* ====================== עיצוב פוטר משופר ====================== */
+.site-footer {
+background: linear-gradient(90deg, #2c3e50, #27ae60);
+/* גרדיינט אופקי כהה-ירוק */
+color: #fff;           /* טקסט לבן */
+margin-top: auto;      /* דוחף את הפוטר לתחתית העמוד גם בעמודים קצרים */
+}
+
+/* ====================== מרכז התפריט ====================== */
+.navbar-nav {
+margin: 0 auto; /* ממרכז את קישורי הניווט בהדר */
+}
+
+
+
+/* ACCOUNT PAGE STYLES */
+.account-body {
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.account-box {
+  max-width: 450px;
+  background: var(--surface);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.account-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.account-email {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.btn-logout {
+  background: linear-gradient(90deg, #35dc96, #11ff34);
+  border: none;
+  padding: 0.8rem;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  color: #fff;
+  width: 100%;
+  transition: 0.2s;
+}
+
+.btn-logout:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+
+.login-card{
+  position: relative;
+}
+
+/* כפתור חזרה לבית */
+.btn-home{
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  background: #0d6efd; /* כחול Bootstrap */
+  color: #fff;
+  border: none;
+
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  border-radius: 25px;
+
+  text-decoration: none;
+  font-weight: 500;
+
+  transition: all 0.25s ease;
+}
+
+/* אפקט מעבר */
+.btn-home:hover{
+  background: #0b5ed7;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(13,110,253,0.35);
+  transform: translateY(-1px);
+}
+
+
+
+
+/* LOGIN PAGE STYLES */
+/* שם המחלקה חייב להתחיל בנקודה */
+.login-body {
+  background: linear-gradient(135deg, #0d6efd, #198754);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Heebo", sans-serif;
+}
+
+/* כרטיס התחברות */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* טייטל */
+.brand-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: #0d6efd;
+  margin-bottom: 1.2rem;
+}
+
+/* כפתור ראשי */
+.btn-main {
+  background: linear-gradient(90deg, #0d6efd, #198754);
+  border: none;
+  font-weight: 600;
+  padding: .75rem;
+  width: 100%;
+  border-radius: 12px;
+  color: #fff;
+}
+
+/* כפתור משני */
+.btn-switch {
+  background: transparent;
+  border: none;
+  color: #0d6efd;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* הסתרה */
+.hidden {
+  display: none;
+}
+
+
+
+
+/* ====================== AUTH REQUIRED PAGE ====================== */
+
+/* גוף העמוד */
+.auth-required-body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--header-grad-from),
+    var(--header-grad-to)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Heebo", sans-serif;
+}
+
+/* כרטיס מרכזי */
+.auth-required-card {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 2.8rem 2.3rem;
+  max-width: 440px;
+  width:auto;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  animation: authFadeUp 0.6s ease;
+}
+
+/* לוגו */
+.auth-required-logo {
+  width: 70px;
+  margin-bottom: 1rem;
+}
+
+/* כותרת */
+.auth-required-card h3 {
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+/* טקסט משני */
+.auth-required-card p {
+  color: var(--muted);
+  margin-bottom: 2.2rem;
+  line-height: 1.6;
+}
+
+/* כפתורים */
+.auth-required-card .btn-lg {
+  border-radius: 14px;
+  padding: 0.8rem;
+  font-weight: 600;
+}
+
+/* כפתור חזרה */
+.auth-required-back {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.auth-required-back:hover {
+  text-decoration: underline;
+}
+
+/* אנימציה */
+@keyframes authFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

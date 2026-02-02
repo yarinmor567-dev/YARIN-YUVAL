@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- מציין שמדובר במסמך HTML5 תקני -->
+
+<html lang="he" dir="rtl">
+<!-- תגית ראשית של האתר.
+     lang="he" מציין שהשפה היא עברית.
+     dir="rtl" מגדיר את כיוון הכתיבה מימין לשמאל. -->
+  
+  <head>
+    <!-- אזור ההגדרות והמטא-מידע של הדף -->
+
+    <meta charset="utf-8">
+    <!-- קידוד התווים UTF-8 מאפשר להציג טקסט בעברית ללא בעיות -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- הופך את העמוד לרספונסיבי, כלומר מתאים לגודל מסך של טלפונים וניידים -->
+
+    <title>גלריה – פרויקט גמר</title>
+    <!-- שם העמוד שיופיע בלשונית הדפדפן -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <!-- טעינת ספריית Bootstrap עם תמיכה בעברית (RTL) לעיצוב מהיר -->
+
+    <link href="styles.css" rel="stylesheet">
+    <!-- קובץ CSS חיצוני עם עיצוב נוסף שלך -->
+
+    <style>
+      /* עיצוב פנימי נוסף – מגדיר את מראה התמונות בגלריה */
+
+      .gallery-img {
+        width: 100%; /* התמונה תתפרס על כל רוחב העמודה */
+        height: 250px; /* גובה קבוע לכל התמונות */
+        object-fit: cover; /* חותך את התמונה כך שתמלא את המסגרת בלי לעוות אותה */
+        border-radius: 12px; /* פינות מעוגלות */
+        transition: transform 0.3s ease; /* מעבר חלק בזמן אנימציה */
+      }
+
+      .gallery-img:hover {
+        transform: scale(1.05); /* בעת ריחוף עם העכבר – הגדלה קלה של התמונה */
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- גוף הדף – מה שהמשתמש רואה בפועל -->
+
+    <!-- ================= HEADER ================= -->
+    <header class="site-header">
+      <!-- אזור הכותרת העליונה שכולל את התפריט -->
+
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <!-- navbar-expand-lg = תפריט רחב במסכים גדולים, נפתח במובייל
+             navbar-dark = מתאים לטקסט בהיר על רקע כהה -->
+
+        <div class="container">
+          <!-- שומר על התפריט במרכז עם שוליים קבועים -->
+
+          <a class="navbar-brand" href="index.html">
+            <!-- לוגו + שם האתר. לחיצה מחזירה לדף הבית -->
+            <img src="/img/logom.png" alt="לוגו פרויקט">
+            <!-- תמונת לוגו של הפרויקט -->
+            פרויקט גמר
+          </a>
+
+          <!-- כפתור תפריט “המבורגר” שמופיע במסכים קטנים -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                  aria-controls="mainNav" aria-expanded="false" aria-label="תפריט">
+            <span class="navbar-toggler-icon"></span> <!-- אייקון הכפתור -->
+          </button>
+
+          <!-- פריטי התפריט -->
+          <div class="collapse navbar-collapse" id="mainNav">
+            <!-- collapse = במצב סגור כברירת מחדל במובייל -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <!-- רשימת קישורים לכל עמודי האתר -->
+              <li class="nav-item"><a class="nav-link" href="index.html">בית</a></li>
+              <!-- קישור לעמוד הבית -->
+              <li class="nav-item"><a class="nav-link" href="imgs.html">תמונות</a></li>
+              <!-- קישור לעמוד הגלריה -->
+              <li class="nav-item"><a class="nav-link" href="data.html">נתונים</a></li>
+              <!-- קישור לעמוד הנתונים -->
+              <li class="nav-item"><a class="nav-link" href="contact.html">צור קשר</a></li>
+              <!-- קישור לעמוד יצירת קשר -->
+            </ul>
+          </div> <!-- סוף collapse -->
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+              <a class="btn btn-outline-light btn-sm dropdown-toggle"
+                 id="accountBtn"
+                 role="button"
+                 data-bs-toggle="dropdown"
+                 aria-expanded="false">
+                חשבון
+              </a>
+  
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <span class="dropdown-item-text" id="userEmailDisplay">אורח</span>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <a class="dropdown-item"
+                     href="login.html"
+                     id="authAction">
+                    התחבר
+                  </a>
+                </li>
+              </ul>
+  
+            </li>
+          </ul>
+  
+        </div> <!-- סוף container -->
+      </nav>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <main class="section-pad">
+      <!-- תגית main – אזור התוכן הראשי של הדף -->
+      
+      <div class="container text-center">
+        <!-- container – מרכז את התוכן. text-center – ממורכז אופקית -->
+        <h1 class="fw-bold mb-3">גלריית תמונות</h1>
+        <!-- כותרת ראשית של הדף, fw-bold = כתב מודגש, mb-3 = רווח תחתון קטן -->
+        
+
+        <div class="row g-4 justify-content-center">
+          <!-- row = שורה בגריד של Bootstrap
+               g-4 = רווח בין העמודות
+               justify-content-center = ממורכזת באמצע -->
+
+          <!-- ========== תמונה 1 ========== -->
+          <div class="col-10 col-sm-6 col-md-4 col-lg-3">
+            <!-- col-10 = כמעט כל הרוחב במסכים קטנים מאוד
+                 col-sm-6 = שני טורים במסכים קטנים
+                 col-md-4 = שלושה טורים במסכים בינוניים
+                 col-lg-3 = ארבעה טורים במסכים גדולים -->
+            
+            <img src="/img/23180-900x900.jpg"
+                 class="gallery-img shadow-sm" alt="ים כחול רגוע">
+            <!-- תמונה מתוך תיקיית img עם הצללה עדינה (shadow-sm)
+                 alt = תיאור התמונה למנועי חיפוש ונגישות -->
+            
+            <p class="small text-secondary mt-2">חופי ים</p>
+            <!-- כיתוב מתחת לתמונה, small = טקסט קטן, text-secondary = אפור בהיר -->
+          </div>
+
+          <!-- ========== תמונה 2 ========== -->
+          <div class="col-10 col-sm-6 col-md-4 col-lg-3">
+            <img src="/img/ESP32-C6-DEV-KIT-N8-details-1.jpg"
+                 class="gallery-img shadow-sm" alt="אלקטרוניקה וחיווט">
+            <!-- תמונה של רכיב אלקטרוני מהפרויקט -->
+            <p class="small text-secondary mt-2">אלקטרוניקה</p>
+          </div>
+
+          <!-- ========== תמונה 3 ========== -->
+          <div class="col-10 col-sm-6 col-md-4 col-lg-3">
+            <img src="/img/BatGalim_web.jpg"
+                 class="gallery-img shadow-sm" alt="סירה בים">
+            <!-- תמונה של סירת המחקר -->
+            <p class="small text-secondary mt-2">סירת המחקר</p>
+          </div>
+
+        </div> <!-- סוף שורת התמונות -->
+      </div> <!-- סוף container -->
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer py-4 mt-5 bg-dark text-white">
+      <!-- פוטר עם רקע כהה וטקסט לבן, ריווח אנכי (py-4) וריווח עליון (mt-5) -->
+      
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <!-- container = מרכז את התוכן.
+             d-flex = תצוגת Flexbox.
+             flex-column = סידור אנכי במובייל.
+             flex-md-row = סידור אופקי במסכים גדולים.
+             justify-content-between = רווח שווה בין האלמנטים.
+             align-items-center = ממרכז אנכית את התוכן.
+             gap-2 = רווח בין האלמנטים. -->
+
+        <small>© <span id="year"></span> פרויקט גמר – כל הזכויות שמורות</small>
+        <!-- טקסט זכויות יוצרים, השנה תתעדכן אוטומטית ע"י JavaScript בהמשך -->
+
+        <div class="d-flex gap-3 small">
+          <!-- קבוצת קישורים נוספים -->
+          <a class="link-light text-decoration-none" href="imgs.html">תמונות</a>
+          <a class="link-light text-decoration-none" href="data.html">נתונים</a>
+          <a class="link-light text-decoration-none" href="contact.html">צור קשר</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- טעינת קובץ ה-JS של Bootstrap – מאפשר לתפריט ההמבורגר לעבוד -->
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      // שורת JavaScript שמכניסה את השנה הנוכחית לתוך תגית <span id="year">
+    </script>
+
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.0.2/firebase-database-compat.js"></script>
+
+<!-- Main JS -->
+<script src="js/main.js"></script>
+
+
+  </body>
+</html>
